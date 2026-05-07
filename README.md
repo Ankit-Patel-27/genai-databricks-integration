@@ -1,22 +1,51 @@
 # GenAI Databricks Integration
 
-A comprehensive platform integrating Generative AI with Databricks for intelligent data processing and analytics.
+A comprehensive platform integrating real OpenAI GenAI model calls with Databricks analytics.
 
 ## Features
 
-- AI-powered data insights on Databricks
-- Automated ML pipeline generation
-- Natural language to SQL conversion
-- Real-time AI analytics
+- Natural language to SQL conversion using OpenAI
+- AI-powered insights on Databricks query results
+- AI-generated ML pipeline design
+- Databricks connector mock for easy extension
 
-## Components
+## Requirements
 
-- GenAI Engine: Handles AI model interactions
-- Databricks Connector: Manages Databricks workspace operations
-- Pipeline Orchestrator: Coordinates AI and data workflows
+- Python 3.10+
+- `openai` Python package
+- `OPENAI_API_KEY` environment variable
 
 ## Setup
 
-1. Configure Databricks connection
-2. Set up AI model API (OpenAI, etc.)
-3. Run the integration: `python src/integration.py`
+1. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Set your OpenAI API key:
+
+Windows PowerShell:
+
+```powershell
+$env:OPENAI_API_KEY="your_openai_api_key"
+```
+
+Mac/Linux:
+
+```bash
+export OPENAI_API_KEY="your_openai_api_key"
+```
+
+3. Update the Databricks workspace URL in `src/integration.py` if needed.
+
+4. Run the integration:
+
+```bash
+python src/integration.py
+```
+
+## Notes
+
+- The current Databricks connector is a mock implementation. Replace `DatabricksConnector.run_query` with actual Databricks SDK or REST API logic for production use.
+- The OpenAI model is used for SQL translation, AI insights, and pipeline generation.
